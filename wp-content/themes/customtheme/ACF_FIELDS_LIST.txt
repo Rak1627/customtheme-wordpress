@@ -1,0 +1,859 @@
+===========================================
+ACF FIELDS LIST - UPDATED STRUCTURE
+===========================================
+
+APPROACH: Header/Footer = ACF Options | Front Page = Page Fields
+
+===========================================
+PART 1: ACF OPTIONS PAGES
+===========================================
+
+FIELD GROUP NAME: "Header Settings"
+LOCATION RULES: Options Page equals Header
+
+1. FIELD NAME: header_logo
+   TYPE: Image
+   FILE: header.php
+   LINE: 53
+   CODE: get_field('header_logo', 'option')
+
+2. FIELD NAME: header_phone_number
+   TYPE: Text
+   FILE: header.php  
+   LINE: 92
+   CODE: <?php echo get_field('header_phone_number', 'option') ?: '+1234567890'; ?>
+
+3. FIELD NAME: header_phone_text
+   TYPE: Text
+   FILE: header.php
+   LINE: 94
+   CODE: <?php echo get_field('header_phone_text', 'option') ?: '+1 (234) 567-890'; ?>
+
+-------------------------------------------
+
+FIELD GROUP NAME: "Footer Settings" 
+LOCATION RULES: Options Page equals Footer
+
+4. FIELD NAME: footer_logo
+   TYPE: Image
+   FILE: footer.php
+   LINE: 21
+   CODE: get_field('footer_logo', 'option')
+
+-------------------------------------------
+
+FIELD GROUP NAME: "Social Media Settings" (REMOVED - NOW IN HEADER/FOOTER)
+LOCATION RULES: N/A (Moved to Header and Footer sections)
+
+5. FIELD NAME: facebook_url
+   TYPE: URL
+   FILE: footer.php
+   LINE: 50
+   CODE: <?php the_theme_option('facebook_url', '#'); ?>
+
+6. FIELD NAME: instagram_url
+   TYPE: URL
+   FILE: footer.php
+   LINE: 51
+   CODE: <?php the_theme_option('instagram_url', '#'); ?>
+
+7. FIELD NAME: twitter_url
+   TYPE: URL
+   FILE: footer.php
+   LINE: 52
+   CODE: <?php the_theme_option('twitter_url', '#'); ?>
+
+8. FIELD NAME: whatsapp_url
+   TYPE: URL
+   FILE: footer.php
+   LINE: 53
+   CODE: <?php the_theme_option('whatsapp_url', '#'); ?>
+
+9. FIELD NAME: social_links
+   TYPE: Repeater
+   FILE: footer.php
+   LINE: 55-62
+   SUB-FIELDS:
+   - social_name (Text) - Line 58
+   - social_url (URL) - Line 58
+   - social_icon (Text) - Line 59
+   CODE: <?php while (have_rows('social_links', 'option')): the_row(); ?>
+
+10. FIELD NAME: copyright_text
+    TYPE: Textarea
+    FILE: footer.php
+    LINE: 75
+    CODE: get_field('copyright_text', 'option')
+
+11. FIELD NAME: google_analytics_id
+    TYPE: Text
+    FILE: footer.php
+    LINE: 91
+    CODE: get_field('google_analytics_id', 'option')
+
+===========================================
+PART 2: FRONT PAGE FIELDS (Page-Specific)
+===========================================
+
+FIELD GROUP NAME: "Home Section"
+LOCATION RULES: Page Template equals Front Page
+
+===========================================
+HERO SECTION FIELDS (Lines 24-104)
+===========================================
+
+FIELD GROUP NAME: "Home Section"
+LOCATION RULES: Page Template equals Front Page
+
+1. FIELD NAME: hero_title
+   TYPE: Text
+   LINE: 25
+   CODE: <?php echo get_field('hero_title') ?: 'Private Mental Health Consultation from a Professional'; ?>
+
+2. FIELD NAME: hero-description  
+   TYPE: Textarea
+   LINE: 28
+   CODE: <?php echo get_field('hero-description') ?: 'Lorem Ipsum is simply dummy text...'; ?>
+
+3. FIELD NAME: hero-primary-btn-text
+   TYPE: Text
+   LINE: 32-34
+   CODE: <?php echo get_field('hero-primary-btn-text') ?: 'Get A Consultation'; ?>
+
+4. FIELD NAME: hero-primary-btn-url
+   TYPE: URL
+   LINE: 31
+   CODE: <?php echo get_field('hero-primary-btn-url') ?: '#'; ?>
+
+5. FIELD NAME: hero-secondary-btn-text
+   TYPE: Text
+   LINE: 39-41
+   CODE: <?php echo get_field('hero-secondary-btn-text') ?: 'Learn More'; ?>
+
+6. FIELD NAME: hero-secondary-btn-url
+   TYPE: URL  
+   LINE: 38
+   CODE: <?php echo get_field('hero-secondary-btn-url') ?: '#'; ?>
+
+7. FIELD NAME: hero-image
+   TYPE: Image
+   LINE: 102
+   CODE: <?php $hero_image = get_field('hero-image'); if ($hero_image): ?>
+
+8. FIELD NAME: hero-counters
+   TYPE: Repeater
+   LINE: 46-60
+   SUB-FIELDS:
+   - counter-number (Number) - Line 52
+   - counter-symbol (Text) - Line 53  
+   - counter-text (Text) - Line 56
+   CODE: <?php while (have_rows('hero-counters')): the_row(); ?>
+
+===========================================
+SERVICES SECTION FIELDS (Lines 115-206)
+===========================================
+
+**APPROACH: CUSTOM POST TYPE (RECOMMENDED)**
+Services content comes from: Dashboard > Services (Custom Post Type)
+Each service has: Title, Content, Featured Image, Font Awesome Icon
+
+FIELD GROUP NAME: "Home Section"
+LOCATION RULES: Page Template equals Front Page
+
+9. FIELD NAME: services-title
+   TYPE: Text
+   LINE: 120
+   CODE: <?php echo get_field('services-title') ?: "What I'm Offer"; ?>
+   LOCATION: Front Page Fields (Section Title)
+
+10. FIELD NAME: services-description
+    TYPE: Textarea
+    LINE: 123
+    CODE: <?php echo get_field('services-description') ?: 'Lorem Ipsum is simply dummy text...'; ?>
+    LOCATION: Front Page Fields (Section Description)
+
+11. FIELD NAME: services-btn-text
+    TYPE: Text
+    LINE: 200-201
+    CODE: <?php echo get_field('services-btn-text') ?: 'All Programs'; ?>
+    LOCATION: Front Page Fields (Button Text)
+
+12. FIELD NAME: services-btn-url
+    TYPE: URL
+    LINE: 199
+    CODE: <?php echo get_field('services-btn-url') ?: '#'; ?>
+    LOCATION: Front Page Fields (Button URL)
+
+**SERVICES CONTENT SOURCE:**
+- POST TYPE: 'service' (Custom Post Type)
+- QUERY: $services_query = new WP_Query(array('post_type' => 'service'))
+- FIELDS: Title (post_title), Content (post_content), Featured Image (thumbnail)
+- CUSTOM FIELDS: service_icon_class (Font Awesome), service_excerpt (Short Description)
+- LOCATION: Dashboard > Services > Add New Service
+
+**INDIVIDUAL SERVICE FIELDS (Service Post Type):**
+FIELD GROUP NAME: "Service Settings"
+LOCATION RULES: Post Type equals Service
+- service_icon_class: Font Awesome Icon (Dropdown)
+- service_excerpt: Short Description (Optional)
+- Title: Service Name (WordPress Default)
+- Content: Service Description (WordPress Default)
+- Featured Image: Service Image (WordPress Default)
+
+===========================================
+ABOUT SECTION FIELDS (Lines 209-291)
+===========================================
+
+FIELD GROUP NAME: "Home Section"
+LOCATION RULES: Page Template equals Front Page
+
+14. FIELD NAME: about-doctor-name
+    TYPE: Text
+    LINE: 234
+    CODE: <?php the_theme_field('about-doctor-name', null, 'Dr. Merry Stone'); ?>
+
+15. FIELD NAME: about-doctor-title
+    TYPE: Text
+    LINE: 234
+    CODE: <?php the_theme_field('about-doctor-title', null, 'Licensed Mental Health Counselor, Psychotherapist'); ?>
+
+16. FIELD NAME: about-description
+    TYPE: Textarea
+    LINE: 237
+    CODE: <?php the_theme_field('about-description', null, 'It is a long established fact...'); ?>
+
+17. FIELD NAME: about-image
+    TYPE: Image
+    LINE: 216
+    CODE: get_theme_image('about-image', null, 'large', '', '', 'fallback-url')
+
+18. FIELD NAME: about-video-url
+    TYPE: URL
+    LINE: 220
+    CODE: <?php $about_video = get_theme_field('about-video-url'); ?>
+
+19. FIELD NAME: about-btn-text
+    TYPE: Text
+    LINE: 283-285
+    CODE: <?php the_theme_field('about-btn-text', null, 'Learn More'); ?>
+
+20. FIELD NAME: about-btn-url
+    TYPE: URL
+    LINE: 282
+    CODE: <?php the_theme_field('about-btn-url', null, '#'); ?>
+
+21. FIELD NAME: about-features
+    TYPE: Repeater
+    LINE: 241-278
+    SUB-FIELDS:
+    - feature-text (Text) - Line 257, 273
+    CODE: <?php while (have_rows('about-features')): the_row(); ?>
+    NOTE: Single repeater splits automatically into 2 columns
+
+===========================================
+TESTIMONIALS SECTION (Lines 294-385)
+===========================================
+
+FIELD GROUP NAME: "Home Section" (for section title/description)
+LOCATION RULES: Page Template equals Front Page
+
+FIELD GROUP NAME: "Testimonial Settings" (for individual testimonials)  
+LOCATION RULES: Post Type equals Testimonial
+
+NOTE: Testimonials section is using DEFAULT CONTENT for now.
+User requested to keep it as default, not dynamic.
+
+===========================================
+OTHER SECTIONS (Lines 386+)
+===========================================
+
+- Consultation Form: Static HTML form (no ACF needed)
+- Blog Section: Dynamic WordPress posts (auto-generated)
+
+===========================================
+CUSTOM POST TYPES
+===========================================
+
+1. TESTIMONIAL POST TYPE
+   - Slug: testimonials
+   - Menu Icon: dashicons-format-quote
+   - Supports: title, editor, thumbnail, excerpt
+   - Archive: Yes
+
+2. ARTICLE POST TYPE  
+   - Slug: articles
+   - Menu Icon: dashicons-admin-page
+   - Supports: title, editor, thumbnail, excerpt, comments, author, custom-fields
+   - Taxonomies: category, post_tag
+   - Archive: Yes
+
+===========================================
+UPDATED CODE APPROACH - ALL FIELDS CONVERTED
+===========================================
+
+ALL FIELDS NOW USE DIRECT get_field() APPROACH:
+
+OPTION FIELDS (Global - Header/Footer):
+- OLD: get_theme_option('field_name', 'fallback')
+- NEW: get_field('field_name', 'option') ?: 'fallback'
+- EXAMPLES:
+  - get_field('header_logo', 'option')
+  - get_field('footer_logo', 'option') 
+  - get_field('copyright_text', 'option')
+  - get_field('google_analytics_id', 'option')
+
+PAGE FIELDS (Front Page/About/Services):
+- OLD: the_theme_field('field-name', null, 'fallback')
+- NEW: get_field('field_name') ?: 'fallback'
+- EXAMPLES:
+  - get_field('hero_title') ?: 'Default Title'
+  - get_field('about_description') ?: 'Default text'
+
+CONVERSION COMPLETE:
+✓ header.php - All options converted to get_field('field', 'option')
+✓ footer.php - All options converted to get_field('field', 'option')
+✓ page-services.php - Already using correct get_field() approach
+✓ All other template files - Verified no helper function usage
+
+===========================================
+FIELD TYPES SUMMARY  
+===========================================
+
+PAGE FIELDS (Front Page):
+- hero_title, hero-description, hero-primary-btn-text, hero-primary-btn-url
+- hero-secondary-btn-text, hero-secondary-btn-url, hero-image
+- services-title, services-description, services-btn-text, services-btn-url  
+- about-doctor-name, about-doctor-title, about-description
+- about-image, about-video-url, about-btn-text, about-btn-url
+
+OPTION FIELDS (Global):
+- header_phone_number, header_phone_text, header_logo, footer_logo
+- copyright_text, google_analytics_id
+
+REPEATER FIELDS:
+- hero-counters (counter-number, counter-symbol, counter-text, counter-description*)
+- about-features (feature-text)  
+- social_links (social_name, social_url, social_icon)
+- consultation_process_steps (process_step_title, process_step_description)
+
+*counter-description is optional - used only in About page for extra details
+
+POST TYPES:
+- Services (replaces services repeater - now from dashboard)
+- Testimonials (dashicons-format-quote)
+- Articles (dashicons-admin-page)
+- Certificates (dashicons-awards)
+
+===========================================
+DASHBOARD CONTROL
+===========================================
+
+1. FRONT PAGE FIELDS: Edit Front Page > Home Page section
+2. GLOBAL OPTIONS: Theme Options > Header/Footer/Social Media  
+3. SERVICES: Dashboard > Services (Custom Post Type)
+4. TESTIMONIALS: Dashboard > Testimonials 
+5. ARTICLES: Dashboard > Articles
+6. CERTIFICATES: Dashboard > Certificates
+
+===========================================
+PART 3: ABOUT PAGE FIELDS
+===========================================
+
+FIELD GROUP NAME: "About Page Settings"
+LOCATION RULES: Page Template equals About Page (page-about.php)
+
+===========================================
+ABOUT PAGE BANNER SECTION
+===========================================
+
+FIELD GROUP NAME: "About Page Settings"
+LOCATION RULES: Page Template equals About Page (page-about.php)
+
+1. FIELD NAME: page_banner_title
+   TYPE: Text
+   CODE: <?php echo get_field('page_banner_title') ?: 'About'; ?>
+
+===========================================
+ABOUT MAIN SECTION (SAME AS HOME PAGE)
+===========================================
+
+FIELD GROUP NAME: "About Page Settings"
+LOCATION RULES: Page Template equals About Page (page-about.php)
+
+2. FIELD NAME: about-image
+   TYPE: Image
+   CODE: <?php $about_image = get_field('about-image'); ?>
+
+3. FIELD NAME: about-video-url
+   TYPE: URL
+   CODE: <?php $about_video = get_field('about-video-url'); ?>
+
+4. FIELD NAME: about-doctor-name
+   TYPE: Text
+   CODE: <?php echo get_field('about-doctor-name') ?: 'Dr. Merry Stone'; ?>
+
+5. FIELD NAME: about-doctor-title
+   TYPE: Text
+   CODE: <?php echo get_field('about-doctor-title') ?: 'Licensed Mental Health Counselor, Psychotherapist'; ?>
+
+6. FIELD NAME: about-description
+   TYPE: Textarea
+   CODE: <?php echo get_field('about-description') ?: 'It is a long established fact...'; ?>
+
+7. FIELD NAME: about-features
+   TYPE: Repeater
+   SUB-FIELDS:
+   - feature_text (Text)
+   CODE: <?php if (have_rows('about-features')): ?>
+
+8. FIELD NAME: about-btn-text
+   TYPE: Text
+   CODE: <?php echo get_field('about-btn-text') ?: 'Learn More'; ?>
+
+9. FIELD NAME: about-btn-url
+   TYPE: URL
+   CODE: <?php echo get_field('about-btn-url') ?: '#'; ?>
+
+===========================================
+COUNTER/STATISTICS SECTION (SAME AS HOME PAGE)
+===========================================
+
+FIELD GROUP NAME: "About Page Settings"
+LOCATION RULES: Page Template equals About Page (page-about.php)
+
+10. FIELD NAME: hero-counters
+    TYPE: Repeater
+    SUB-FIELDS:
+    - counter-number (Number)
+    - counter-symbol (Text)
+    - counter-text (Text)
+    - counter-description (Text) - Optional for About page
+    CODE: <?php if (have_rows('hero-counters')): ?>
+    
+    NOTE: About page uses same hero-counters but shows description field.
+          If counter-description is empty, auto-generates based on counter-text.
+
+===========================================
+CERTIFICATES SECTION (CUSTOM POST TYPE)
+===========================================
+
+FIELD GROUP NAME: "About Page Settings" (for section title/description)
+LOCATION RULES: Page Template equals About Page (page-about.php)
+
+FIELD GROUP NAME: "Certificate Settings" (for individual certificates)
+LOCATION RULES: Post Type equals Certificate
+
+11. FIELD NAME: certificates_section_title
+    TYPE: Text
+    CODE: <?php echo get_field('certificates_section_title') ?: 'Certificates'; ?>
+
+12. FIELD NAME: certificates_section_description
+    TYPE: Textarea
+    CODE: <?php echo get_field('certificates_section_description') ?: 'Lorem Ipsum is simply...'; ?>
+
+CERTIFICATES LOADING:
+- Post Type: certificate
+- Featured Image: Used as certificate image
+- Title: Certificate name/title
+- Content: Certificate description
+- CODE: Custom post type query loads all certificates
+
+===========================================
+WORK PROCESS SECTION
+===========================================
+
+FIELD GROUP NAME: "About Page Settings"
+LOCATION RULES: Page Template equals About Page (page-about.php)
+
+14. FIELD NAME: process_section_title
+    TYPE: Text
+    CODE: <?php echo get_field('process_section_title') ?: 'Stages of consultation...'; ?>
+
+15. FIELD NAME: process_image_1
+    TYPE: Image
+    CODE: <?php $process_image_1 = get_field('process_image_1'); ?>
+
+16. FIELD NAME: process_image_2
+    TYPE: Image
+    CODE: <?php $process_image_2 = get_field('process_image_2'); ?>
+
+17. FIELD NAME: process_image_3
+    TYPE: Image
+    CODE: <?php $process_image_3 = get_field('process_image_3'); ?>
+
+18. FIELD NAME: process_image_4
+    TYPE: Image
+    CODE: <?php $process_image_4 = get_field('process_image_4'); ?>
+
+19. FIELD NAME: consultation_process_steps
+    TYPE: Repeater
+    SUB-FIELDS:
+    - process_step_title (Text)
+    - process_step_description (Textarea)
+    CODE: <?php if (have_rows('consultation_process_steps')): ?>
+    
+    NOTE: Step numbers auto-generate (01, 02, 03, 04...)
+
+===========================================
+ABOUT PAGE SERVICES SECTION
+===========================================
+
+FIELD GROUP NAME: "About Page Settings"
+LOCATION RULES: Page Template equals About Page (page-about.php)
+
+20. FIELD NAME: about_services_title
+    TYPE: Text
+    CODE: <?php echo get_field('about_services_title') ?: "What I'm Offer"; ?>
+
+21. FIELD NAME: about_services_description
+    TYPE: Textarea
+    CODE: <?php echo get_field('about_services_description') ?: 'Lorem Ipsum...'; ?>
+
+===========================================
+GALLERY SECTION
+===========================================
+
+FIELD GROUP NAME: "About Page Settings"
+LOCATION RULES: Page Template equals About Page (page-about.php)
+
+22. FIELD NAME: gallery_section_title
+    TYPE: Text
+    CODE: <?php echo get_field('gallery_section_title') ?: 'Photos from our Classes'; ?>
+
+23. FIELD NAME: gallery_section_description
+    TYPE: Textarea
+    CODE: <?php echo get_field('gallery_section_description') ?: 'Lorem Ipsum...'; ?>
+
+24. FIELD NAME: gallery_images
+    TYPE: Repeater
+    SUB-FIELDS:
+    - gallery_image (Image)
+    CODE: <?php if (have_rows('gallery_images')): ?>
+
+25. FIELD NAME: gallery_button_text
+    TYPE: Text
+    CODE: <?php echo get_field('gallery_button_text') ?: 'See More Photos'; ?>
+
+26. FIELD NAME: gallery_button_url
+    TYPE: URL
+    CODE: <?php echo get_field('gallery_button_url') ?: '#'; ?>
+
+===========================================
+FIELD PLACEMENT GUIDE - WHERE TO ADD WHAT
+===========================================
+
+🔸 OPTION FIELDS (Theme Options - Global Settings)
+ADD TO: Dashboard > Theme Options > Header/Footer
+USE FOR: Content that appears on ALL pages (sitewide)
+
+HEADER OPTIONS:
+✅ header_logo - Site logo (appears on all pages)
+✅ header_phone_number - Contact phone (appears on all pages)
+✅ header_phone_text - Phone display text
+✅ header_social_links - Header social media links
+
+FOOTER OPTIONS:
+✅ footer_logo - Footer logo (appears on all pages)
+✅ copyright_text - Copyright text (appears on all pages)
+✅ footer_social_links - Footer social media links
+✅ google_analytics_id - Analytics tracking code
+
+RULE: If content appears on MULTIPLE pages = OPTIONS
+
+---
+
+🔸 PAGE FIELDS (Page-Specific Fields)
+ADD TO: Individual page edit screen
+USE FOR: Content specific to ONE page only
+
+FRONT PAGE FIELDS (Edit Front Page):
+FIELD GROUP NAME: "Home Section"
+LOCATION RULES: Page Template equals Front Page
+✅ hero_title - "Private Mental Health Consultation"
+✅ hero_description - Hero section description
+✅ hero_counters - Statistics (Years experience, Patients helped)
+✅ services_title - "What I'm Offer"
+✅ services_description - Services section description
+✅ about_doctor_name - "Dr. Merry Stone"
+✅ about_description - About section content
+✅ testimonials_title - "What Patients Say"
+
+ABOUT PAGE FIELDS (Edit About Page):
+FIELD GROUP NAME: "About Page Settings"
+LOCATION RULES: Page Template equals About Page (page-about.php)
+✅ page_banner_title - About page title
+✅ certificates_section_title - "Certificates"
+✅ gallery_section_title - "Photos from Classes"
+✅ process_section_title - "Consultation Stages"
+✅ process_images - Step-by-step images
+✅ gallery_images - Photo gallery
+
+SERVICES PAGE FIELDS (Edit Services Page):
+FIELD GROUP NAME: "Services Page Settings"
+LOCATION RULES: Page Template equals Services Page (page-services.php)
+✅ services_page_banner_title - "Our Services"
+✅ services_page_description - Services page intro text
+
+CONTACT PAGE FIELDS (Edit Contact Page):
+FIELD GROUP NAME: "Contact Page Settings"  
+LOCATION RULES: Page Template equals Contact Page (page-contact.php)
+✅ contact_banner_title - "Contact Us"
+✅ office_address - Business address
+✅ office_phone - Office phone number
+✅ office_email - Contact email
+✅ office_hours - Working hours
+✅ contact_form_title - "Get in Touch"
+
+RULE: If content appears on SINGLE page only = PAGE FIELDS
+
+---
+
+🔸 POST TYPE FIELDS (Individual Post Management)
+ADD TO: Individual post edit screen
+USE FOR: Repeatable content that needs separate management
+
+SERVICES POST TYPE (Dashboard > Services):
+FIELD GROUP NAME: "Service Settings"
+LOCATION RULES: Post Type equals Service
+✅ service_icon_class - Font Awesome icon per service
+✅ service_excerpt - Short description per service
+✅ service_price - Price per service (if needed)
+✅ service_duration - Time duration per service
+✅ service_features - What's included per service
+
+TESTIMONIALS POST TYPE (Dashboard > Testimonials):
+FIELD GROUP NAME: "Testimonial Settings"
+LOCATION RULES: Post Type equals Testimonial
+✅ author_name - Client name per testimonial
+✅ author_designation - Client job/title
+✅ author_image - Client photo
+✅ rating - Star rating (1-5)
+✅ company_name - Client company
+
+ARTICLES POST TYPE (Dashboard > Articles):
+FIELD GROUP NAME: "Article Settings"
+LOCATION RULES: Post Type equals Article
+✅ reading_time - "5 min read"
+✅ article_category - Article type
+✅ featured_quote - Pull quote from article
+✅ author_bio - Writer information
+
+CERTIFICATES POST TYPE (Dashboard > Certificates):
+FIELD GROUP NAME: "Certificate Settings"
+LOCATION RULES: Post Type equals Certificate
+✅ certificate_year - "2020"
+✅ issuing_organization - "American Psychological Association"
+✅ certificate_type - "Licensed Therapist"
+✅ verification_url - Certificate verification link
+
+RULE: If you need MULTIPLE entries with same fields = POST TYPE
+
+---
+
+🔸 DECISION FLOWCHART
+===========================================
+
+QUESTION 1: Does this content appear on multiple pages?
+├─ YES → Use OPTIONS FIELDS (Theme Options)
+└─ NO → Go to Question 2
+
+QUESTION 2: Do you need multiple entries of same type?
+├─ YES → Use POST TYPE FIELDS (Custom Post Type)
+└─ NO → Go to Question 3
+
+QUESTION 3: Is this content specific to one page?
+└─ YES → Use PAGE FIELDS (Page-specific ACF)
+
+---
+
+🔸 EXAMPLES FOR CLARITY
+===========================================
+
+❌ DON'T PUT IN POST TYPE:
+- Hero section title (only on front page) → PAGE FIELD
+- Contact address (site-wide) → OPTION FIELD
+- About doctor description (only on about/front page) → PAGE FIELD
+
+✅ PUT IN POST TYPE:
+- Individual services (multiple services) → POST TYPE
+- Client testimonials (multiple testimonials) → POST TYPE
+- Blog articles (multiple articles) → POST TYPE
+- Certificates (multiple certificates) → POST TYPE
+
+❌ DON'T PUT IN PAGE FIELDS:
+- Site logo (appears everywhere) → OPTION FIELD
+- Phone number (appears in header/footer) → OPTION FIELD
+- Social media links (appears in footer) → OPTION FIELD
+
+✅ PUT IN PAGE FIELDS:
+- Hero title (only front page) → FRONT PAGE FIELD
+- Gallery images (only about page) → ABOUT PAGE FIELD
+- Contact form title (only contact page) → CONTACT PAGE FIELD
+
+---
+
+🔸 SETUP INSTRUCTIONS
+===========================================
+
+FRONT PAGE SETUP:
+1. Go to WordPress Dashboard > Custom Fields > Field Groups
+2. Create new Field Group: "Home Section"
+3. Add all front page fields listed above with exact field names
+4. Set Location Rules: Page Template = Front Page
+5. Publish the Field Group
+6. Edit your Front Page and add content to all fields
+7. View Front Page to see dynamic content
+
+ABOUT PAGE SETUP:
+1. Create new Field Group: "About Page Settings"
+2. Add all about page fields with exact field names
+3. Set Location Rules: Page Template = About Page OR Page = About
+4. Publish the Field Group
+5. Create About page and add content to all fields
+
+===========================================
+HELPER FUNCTIONS USED
+===========================================
+
+- get_field() - Get ACF field value with fallback
+- have_rows() - Loop through repeater rows
+- the_sub_field() - Display sub-field in repeater
+- get_template_directory_uri() - Theme assets path
+
+===========================================
+FILE LOCATIONS
+===========================================
+
+FRONT PAGE:
+File: /wp-content/themes/customtheme/front-page.php
+Total Lines: 400+ (approximate)
+ACF Integration: Lines 24-291 (main sections)
+
+ABOUT PAGE:
+File: /wp-content/themes/customtheme/page-about.php  
+Total Lines: 500+ (approximate)
+ACF Integration: Throughout entire page
+
+===========================================
+PART 4: BLOG SYSTEM
+===========================================
+
+BLOG ARCHIVE PAGE: index.php
+- Dynamic page title based on context (Blog Grid, Category, Tag, Search)
+- Blog posts grid layout (2 columns)
+- Pagination with custom styling
+- Sidebar with widgets
+
+SINGLE BLOG POST: single.php  
+- Post title as page banner
+- Featured image display
+- Post meta (date, views, comments)
+- Full post content with formatting
+- Tags and social sharing
+- Previous/Next navigation
+- Author bio section
+- Comments system
+- Related articles section
+
+===========================================
+BLOG FUNCTIONS
+===========================================
+
+POST VIEWS TRACKING:
+- get_post_views($post_id) - Get view count
+- set_post_views($post_id) - Increment view count
+- Stored in post meta: 'post_views_count'
+
+RELATED POSTS:
+- get_related_posts($post_id, $number) - Get related posts
+- Logic: Same category > Same tags > Latest posts
+- Used in single post template
+
+CUSTOM COMMENTS:
+- custom_comment() - Custom comment layout
+- custom_comment_form_fields() - Form field styling
+- custom_comment_form() - Form structure
+- Threaded comments support (3 levels)
+
+AUTHOR FIELDS:
+- ACF field: 'author_designation' for user profiles
+- Displays in author bio section
+
+===========================================
+BLOG WIDGETS (SIDEBAR)
+===========================================
+
+SEARCH FORM:
+- WordPress search integration
+- Custom styling to match theme
+
+CATEGORIES WIDGET:
+- Dynamic category list with post counts
+- Links to category archive pages
+
+RECOMMENDED ARTICLES:
+- 3 most commented posts
+- Small thumbnail layout
+- Post meta display
+
+POPULAR TAGS:
+- 10 most used tags
+- Tag cloud layout
+- Links to tag archive pages
+
+===========================================
+SOCIAL SHARING
+===========================================
+
+PLATFORMS SUPPORTED:
+- Facebook (sharer link)
+- Twitter (intent tweet)
+- Instagram (profile link)
+- WhatsApp (share message)
+
+CODE EXAMPLE:
+Facebook: https://www.facebook.com/sharer/sharer.php?u=[POST_URL]
+Twitter: https://twitter.com/intent/tweet?url=[POST_URL]&text=[POST_TITLE]
+WhatsApp: https://wa.me/?text=[POST_TITLE] - [POST_URL]
+
+===========================================
+BLOG TEMPLATES SUMMARY
+===========================================
+
+FILES CREATED/MODIFIED:
+1. index.php - Blog archive template
+2. single.php - Single post template  
+3. comments.php - Comments template
+4. functions.php - Blog functions added
+
+FEATURES INCLUDED:
+- Post views tracking
+- Related posts
+- Custom comments styling
+- Social sharing
+- Author bio with ACF
+- Search functionality
+- Category/tag filtering
+- Pagination
+- Responsive design
+- Template hierarchy support
+
+===========================================
+SETUP INSTRUCTIONS
+===========================================
+
+BLOG SETUP:
+1. WordPress automatically uses index.php for blog
+2. Create blog posts in Dashboard > Posts
+3. Set featured images for posts
+4. Configure Discussion Settings for comments
+5. Author bio: Users > Profile > Author Information (ACF)
+
+MENU SETUP:
+1. Create blog page: Pages > Add New > Title: "Blog"
+2. Appearance > Menus > Add blog page to navigation
+3. Settings > Reading > Posts page: Select blog page
+
+===========================================
+END OF ACF FIELDS LIST
+===========================================
